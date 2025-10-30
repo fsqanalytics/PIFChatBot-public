@@ -1,0 +1,14 @@
+{
+    "name": "Beverages",
+    "children": [
+        {
+            "name": "Hot drinks and similar"
+        },
+        {
+            "name": "Fruit/vegetables/plant drinks, spreads and related products"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Composite dishes",
+    "children": [
+        {
+            "name": "Dishes excluding pasta or rice dishes, sandwiches and pizza"
+        },
+        {
+            "name": "Salads"
+        },
+        {
+            "name": "UndefinedC"
+        }
+    ]
+}

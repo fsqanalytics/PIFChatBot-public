@@ -1,0 +1,14 @@
+{
+    "name": "Herbs, spices and similar",
+    "children": [
+        {
+            "name": "Aromatic herbs"
+        },
+        {
+            "name": "Spices"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

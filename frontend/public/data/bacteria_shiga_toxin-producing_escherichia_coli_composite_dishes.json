@@ -1,0 +1,20 @@
+{
+    "name": "Composite dishes",
+    "children": [
+        {
+            "name": "Sandwiches, pizza and other stuffed bread-like cereal products"
+        },
+        {
+            "name": "Dishes excluding pasta or rice dishes, sandwiches and pizza"
+        },
+        {
+            "name": "Salads"
+        },
+        {
+            "name": "Spoonable desserts and ice creams"
+        },
+        {
+            "name": "UndefinedC"
+        }
+    ]
+}

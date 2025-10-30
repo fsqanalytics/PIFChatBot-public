@@ -1,0 +1,29 @@
+{
+    "name": "Bacteria",
+    "children": [
+        {
+            "name": "Bacillus cereus"
+        },
+        {
+            "name": "Campylobacter"
+        },
+        {
+            "name": "Clostridium perfringens"
+        },
+        {
+            "name": "Listeria monocytogenes"
+        },
+        {
+            "name": "Salmonella"
+        },
+        {
+            "name": "Staphylococcus aureus"
+        },
+        {
+            "name": "Shiga toxin-producing Escherichia coli"
+        },
+        {
+            "name": "Yersinia enterocolitica"
+        }
+    ]
+}

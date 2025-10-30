@@ -1,0 +1,11 @@
+{
+    "name": "Confectionery including chocolate",
+    "children": [
+        {
+            "name": "Chocolate and similar"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

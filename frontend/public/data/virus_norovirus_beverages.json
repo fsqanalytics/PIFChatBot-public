@@ -1,0 +1,11 @@
+{
+    "name": "Beverages",
+    "children": [
+        {
+            "name": "Water, water-based beverages and related ingredients"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

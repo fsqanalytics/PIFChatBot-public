@@ -1,0 +1,20 @@
+{
+    "name": "Food Categories",
+    "children": [
+        {
+            "name": "Composite dishes"
+        },
+        {
+            "name": "Milk and milk products (dairy)"
+        },
+        {
+            "name": "Meat and meat products"
+        },
+        {
+            "name": "Aquatic based food"
+        },
+        {
+            "name": "Garden vegetables and primary derivatives thereof"
+        }
+    ]
+}

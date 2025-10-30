@@ -1,0 +1,8 @@
+{
+    "name": "Composite dishes",
+    "children": [
+        {
+            "name": "Salads"
+        }
+    ]
+}

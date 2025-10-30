@@ -1,0 +1,79 @@
+\documentclass[$if(fontsize)$$fontsize$,$endif$$if(papersize)$$papersize$,$endif$$if(classoption)$$classoption$$endif$]{article}
+
+% --- Packages and Header Includes from YAML ---
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+% --- Document Properties from YAML ---
+$if(title)$
+  \title{$title$}
+$endif$
+$if(author)$
+  \author{$author$}
+$endif$
+$if(date)$
+  \date{$date$}
+$endif$
+
+\begin{document}
+
+% ### PART 1: CUSTOM TITLE PAGE ###
+$if(title)$
+\begin{titlepage}
+    \begin{center}
+        % -- Top Row: Evenly spaced logos --
+        \vspace*{0.7cm}
+        \begin{tabular}{cccc}
+            \includegraphics[height=1.5cm,keepaspectratio]{fsqa.png} &
+            \includegraphics[height=1.5cm,keepaspectratio]{cimo.png} &
+            \includegraphics[height=1.5cm,keepaspectratio]{ipb.png} &
+            \includegraphics[height=1.5cm,keepaspectratio]{anses.png}
+        \end{tabular}\\[2.2cm]
+        
+        % -- Centered Main PIF Logo --
+        \includegraphics[width=0.9\textwidth,keepaspectratio]{pif.png}\\[2em]
+        
+        {\LARGE \textbf{$title$}}\\[2em]
+        \vspace{4em}
+        {\large \textit{$author$}}\\[1em]
+        
+    \end{center}
+\end{titlepage}
+$endif$
+
+% ### PART 1.5: DISCLAIMER PAGE ###
+\newpage
+\thispagestyle{empty}
+\vspace*{2.5cm}
+\begin{center}
+    {\LARGE \textbf{Disclaimer}}\\[2em]
+    \begin{minipage}{0.8\textwidth}
+    \small
+    This automated report is provided 'as is' and without warranty of any kind. Statistical analysis was performed using the occurrence data contained in PIF and released on $last_release$. PIF assumes no responsibility or liability for any errors or omissions in the data used for the production of the report. Furthermore, the report is not a substitute for professional advice, and users should consult with qualified professionals for any specific needs or concerns.
+    \end{minipage}
+\end{center}
+\newpage
+
+% ### PART 2: FANCY HEADERS FOR THE REST OF THE DOCUMENT ###
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Pathogens in Foods Database}}
+\fancyfoot[C]{\thepage}
+
+% ### PART 3: THE TABLE OF CONTENTS ###
+$if(toc)$
+{
+  \newpage
+  \hypersetup{linkcolor=$if(toccolor)$$toccolor$$else$black$endif$}
+  \setcounter{tocdepth}{$toc-depth$}
+  \tableofcontents
+  \newpage
+}
+$endif$
+
+% ### PART 4: THE MAIN REPORT BODY ###
+$body$
+
+% ### PART 5: CLOSE THE DOCUMENT ###
+\end{document}

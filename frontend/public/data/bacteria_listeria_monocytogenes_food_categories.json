@@ -1,0 +1,41 @@
+{
+    "name": "Food Categories",
+    "children": [
+        {
+            "name": "Beverages"
+        },
+        {
+            "name": "Composite dishes"
+        },
+        {
+            "name": "Milk and milk products (dairy)"
+        },
+        {
+            "name": "Fruit and primary derivatives thereof"
+        },
+        {
+            "name": "Grains and grain-based products"
+        },
+        {
+            "name": "Meat and meat products"
+        },
+        {
+            "name": "Animal and vegetable fats and oils and primary derivatives thereof"
+        },
+        {
+            "name": "Aquatic based food"
+        },
+        {
+            "name": "Confectionery including chocolate"
+        },
+        {
+            "name": "Garden vegetables and primary derivatives thereof"
+        },
+        {
+            "name": "Herbs, spices and similar"
+        },
+        {
+            "name": "Legumes, nuts and oilseeds"
+        }
+    ]
+}

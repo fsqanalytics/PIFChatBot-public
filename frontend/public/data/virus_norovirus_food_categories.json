@@ -1,0 +1,23 @@
+{
+    "name": "Food Categories",
+    "children": [
+        {
+            "name": "Beverages"
+        },
+        {
+            "name": "Composite dishes"
+        },
+        {
+            "name": "Fruit and primary derivatives thereof"
+        },
+        {
+            "name": "Aquatic based food"
+        },
+        {
+            "name": "Garden vegetables and primary derivatives thereof"
+        },
+        {
+            "name": "Herbs, spices and similar"
+        }
+    ]
+}

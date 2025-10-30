@@ -1,0 +1,23 @@
+{
+    "name": "Aquatic based food",
+    "children": [
+        {
+            "name": "Crustaceans"
+        },
+        {
+            "name": "Molluscs"
+        },
+        {
+            "name": "Fish (meat)"
+        },
+        {
+            "name": "Processed or preserved fish (including processed offal)"
+        },
+        {
+            "name": "Algae and prokaryotes organisms"
+        },
+        {
+            "name": "UndefinedS"
+        }
+    ]
+}

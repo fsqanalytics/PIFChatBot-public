@@ -1,0 +1,14 @@
+{
+    "name": "Beverages",
+    "children": [
+        {
+            "name": "Water, water-based beverages and related ingredients"
+        },
+        {
+            "name": "Fruit/vegetables/plant drinks, spreads and related products"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

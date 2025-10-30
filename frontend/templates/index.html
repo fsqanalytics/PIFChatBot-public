@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIF Chatbot</title>
+
+    <!-- Link to CSS files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Include JS libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <!-- Reference images with url_for -->
+                <img src="{{ url_for('static', filename='assets/pif-logo.png') }}" alt="PIF Logo"
+                    class="sidebar-pif-logo">
+                <img src="{{ url_for('static', filename='assets/ai-icon.svg') }}" alt="AI Icon" class="sidebar-ai-icon">
+            </div>
+            <button id="print-btn" class="sidebar-btn print-btn" title="Print chat">
+                <i class="fas fa-print"></i> Print
+            </button>
+            <button id="reset-chat-btn" class="sidebar-btn reset-btn" title="Reset chat">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-container">
+            <!-- Sidebar Toggle Button (left corner) -->
+            <button id="toggle-sidebar" class="sidebar-toggle">
+                <img src="{{ url_for('static', filename='assets/sidebar-icon.svg') }}" alt="Toggle Sidebar">
+            </button>
+
+            <!-- Chatbox -->
+            <div class="chat-box" id="chat-box"></div>
+
+            <!-- Input Area -->
+            <div class="chat-input-container" id="chat-input-container" hidden>
+                <div class="chat-input-wrapper"> <!-- New wrapper div -->
+                    <div class="chat-input">
+                        <textarea id="user-input" placeholder="Ask PIF" maxlength="150"></textarea>
+                        <button id="send-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20"
+                                height="20">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="char-counter" id="char-counter">0/150</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include JS file -->
+    <script type="module" src="{{ url_for('static', filename='js/initializer.js') }}"></script>
+
+    <!-- Floating Tools Button -->
+    <button id="tools-btn" class="tools-floating-btn" title="Show Chatbot Tools">
+        <i class="fas fa-tools"></i>
+    </button>
+
+    <!-- Chatbot Tools Modal -->
+    <div id="tools-modal" class="tools-modal">
+        <div class="tools-modal-content">
+            <span class="tools-modal-close" id="tools-modal-close">&times;</span>
+            <h1>Open Chat Guide</h1>
+            <p>This guide provides an overview of how to effectively interact with the chatbot and utilize its features.
+            </p>
+
+            <h2>Entity Extraction</h2>
+            <p>The chatbot can automatically identify and extract the following key entities from your questions to
+                form precise queries:</p>
+            <ul class="entity-list">
+                <li><strong>agent</strong>: Agent (e.g.
+                    <em>Salmonella</em>, <em>Listeria</em>)
+                </li>
+                <li><strong>food_item</strong>: Food type (e.g.
+                    <em>cheese</em>, <em>poultry</em>)
+                </li>
+                <li><strong>sampling_stage</strong>: Sampling stage (e.g.
+                    <em>retail</em>, <em>production</em>)
+                </li>
+                <li><strong>country_sampling</strong>: Country of sampling (e.g.
+                    <em>Portugal</em>)
+                </li>
+                <li><strong>temperature_retail</strong>: Retail temperature (e.g.
+                    <em>frozen</em>, <em>ambient</em>, <em>chill</em>)
+                </li>
+                <li><strong>rte_status</strong>: Ready-to-eat status (e.g.
+                    <em>ready-to-eat</em>, <em>non ready-to-eat</em>)
+                </li>
+                <li><strong>organ_of_sampling</strong>: Organ of sampling (e.g.
+                    <em>tonsils</em>, <em>liver</em>)
+                </li>
+                <li><strong>pack_status</strong>: Packaging status (e.g.
+                    <em>packed</em>, <em>unpacked</em>)
+                </li>
+                <li><strong>pack_status_type</strong>: Packaging status type (e.g.
+                    <em>vacuum-packing</em>, <em>in air</em>)
+                </li>
+                <li><strong>cheese_process_type</strong>: Cheese process type
+                    (e.g. <em>Fresh lactic</em>)</li>
+            </ul>
+            <div style="margin-top: 10px; color: #333; font-style: italic;">
+                For more details, refer to the PIF database documentation.
+            </div>
+
+            <h2>Chatbot Tools</h2>
+            <ul class="tools-list">
+                <!-- DATA DISCOVERY & EXPLORATION -->
+                <li>
+                    <h4>Data Discovery & Exploration</h4>
+                    <ul>
+                        <li>
+                            <strong>dataset_list_columns</strong><br>
+                            <span>Lists all available column names (fields) in the selected dataset.</span><br>
+                            <em>Discover what data fields are available.<br>
+                                <b>Example:</b> "What columns are there in the dataset?"</em>
+                        </li>
+                        <li>
+                            <strong>dataset_column_description</strong><br>
+                            <span>Provides a detailed description for a specified column name, checks its existence, and
+                                shows sample values.</span><br>
+                            <em>Understand the meaning and content of a data field.<br>
+                                <b>Example:</b> "What does the column RTE mean?"</em>
+                        </li>
+                        <li>
+                            <strong>dataset_unique_values</strong><br>
+                            <span>Retrieves all unique, non-null values from a specified column.</span><br>
+                            <em>Discover all possible values for a field.<br>
+                                <b>Example:</b> "List unique values of column PackStatus."</em>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- DATA OVERVIEW & SUMMARY -->
+                <li>
+                    <h4>Data Overview & Summary</h4>
+                    <ul>
+                        <li>
+                            <strong>dataset_load</strong><br>
+                            <span>Loads the entire, unfiltered dataset from the database.</span><br>
+                            <em>Use for broad data requests.<br>
+                                <b>Example:</b> "Load data on Salmonella" or "Show me the whole dataset of Salmonella in
+                                Portugal."</em>
+                        </li>
+                        <li>
+                            <strong>dataset_summary</strong><br>
+                            <span>Provides a global overview of the dataset, including record count, sampling countries,
+                                ready-to-eat status, temperature of retail, pack status, sampling stage, and biased
+                                studies.</span><br>
+                            <em>Request an overview to understand the dataset.<br>
+                                <b>Example:</b> "Load data on Salmonella" or "Show me the whole dataset of Salmonella in
+                                Portugal."</em>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- DATA GROUPING & AGGREGATION -->
+                <li>
+                    <h4>Data Grouping & Aggregation</h4>
+                    <ul>
+                        <li>
+                            <strong>dataset_records_by_group</strong><br>
+                            <span>Calculates the number of records for each unique value in a specified
+                                column.</span><br>
+                            <em>Group and count data by specific fields.<br>
+                                <b>Example:</b> "How many records for each Category?"</em>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- PATHOGEN ANALYSIS -->
+                <li>
+                    <h4>Pathogen Analysis</h4>
+                    <ul>
+                        <li>
+                            <strong>get_prevalence_by_food</strong><br>
+                            <span>Retrieves prevalence statistics for a specified pathogen in a given context (e.g.
+                                food category).</span><br>
+                            <em>Assess pathogen prevalence in foods or locations.<br>
+                                <b>Example:</b> "What is the prevalence of Salmonella in dairy products in Italy?" or
+                                "Show me prevalence data for Listeria in ready-to-eat foods."</em>
+                        </li>
+                        <li>
+                            <strong>get_concentration_stats</strong><br>
+                            <span>Retrieves mean concentration, standard deviation, and unit for a pathogen in a
+                                specified food category.</span><br>
+                            <em>Analyze statistical concentration of pathogens.<br>
+                                <b>Example:</b> "What is the average concentration of E. coli in leafy greens?" or "Show
+                                me concentration stats for Staphylococcus in composite dish in Turkey."</em>
+                        </li>
+                        <li>
+                            <strong>get_food_sources_for_pathogen</strong><br>
+                            <span>Identifies, ranks, and lists food categories most investigated with a
+                                specific pathogen.</span><br>
+                            <em>Find foods most linked to a pathogen.<br>
+                                <b>Example:</b> "Which foods are most investigated with Norovirus?" or "Find foods
+                                linked
+                                to a pathogen."</em>
+                        </li>
+                        <li>
+                            <strong>trend_analysis</strong><br>
+                            <span>Analyzes changes in pathogen prevalence over time based on sampling periods. Returns
+                                line plot data points with confidence intervals and trends.</span><br>
+                            <em>Analyze and visualize how prevalence has changed over years.<br>
+                                <b>Example:</b> "How has the prevalence of Salmonella in poultry changed over the
+                                years?" or "Has Hepatovirus A prevalence in molluscs increased from 2010 to 2025?"</em>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

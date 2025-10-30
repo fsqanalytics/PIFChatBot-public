@@ -1,0 +1,32 @@
+{
+    "name": "Food Categories",
+    "children": [
+        {
+            "name": "Beverages"
+        },
+        {
+            "name": "Composite dishes"
+        },
+        {
+            "name": "Milk and milk products (dairy)"
+        },
+        {
+            "name": "Grains and grain-based products"
+        },
+        {
+            "name": "Meat and meat products"
+        },
+        {
+            "name": "Aquatic based food"
+        },
+        {
+            "name": "Garden vegetables and primary derivatives thereof"
+        },
+        {
+            "name": "Herbs, spices and similar"
+        },
+        {
+            "name": "Legumes, nuts and oilseeds"
+        }
+    ]
+}

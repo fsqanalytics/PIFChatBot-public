@@ -1,0 +1,35 @@
+{
+    "name": "Garden vegetables and primary derivatives thereof",
+    "children": [
+        {
+            "name": "Leafy vegetables"
+        },
+        {
+            "name": "Bulb vegetables"
+        },
+        {
+            "name": "Fruiting vegetables"
+        },
+        {
+            "name": "Sprouts, shoots and similar"
+        },
+        {
+            "name": "Root and tuber vegetables (excluding starchy and sugar)"
+        },
+        {
+            "name": "Starchy roots and tubers and primary derivatives thereof"
+        },
+        {
+            "name": "Fungi"
+        },
+        {
+            "name": "Processed or preserved vegetables and similar"
+        },
+        {
+            "name": "UndefinedVeg"
+        },
+        {
+            "name": "All"
+        }
+    ]
+}

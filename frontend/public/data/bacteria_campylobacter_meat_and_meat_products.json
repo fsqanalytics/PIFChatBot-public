@@ -1,0 +1,29 @@
+{
+    "name": "Meat and meat products",
+    "children": [
+        {
+            "name": "Bovine meat food"
+        },
+        {
+            "name": "Pig meat food"
+        },
+        {
+            "name": "Chicken meat food"
+        },
+        {
+            "name": "Sheep meat food"
+        },
+        {
+            "name": "Turkey meat food"
+        },
+        {
+            "name": "Poultry meat food"
+        },
+        {
+            "name": "Wild boar meat food"
+        },
+        {
+            "name": "Processed or preserved meat"
+        }
+    ]
+}

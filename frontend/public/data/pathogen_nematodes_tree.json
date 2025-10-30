@@ -1,0 +1,41 @@
+{
+    "name": "Nematodes",
+    "children": [
+        {
+            "name": "Anisakis"
+        },
+        {
+            "name": "Contracaecum"
+        },
+        {
+            "name": "Phocanema"
+        },
+        {
+            "name": "Pseudoterranova"
+        },
+        {
+            "name": "Opisthorchis"
+        },
+        {
+            "name": "Metorchis"
+        },
+        {
+            "name": "Pseudamphistomum"
+        },
+        {
+            "name": "Dibothriocephalus"
+        },
+        {
+            "name": "Bolbosoma"
+        },
+        {
+            "name": "Corynosoma"
+        },
+        {
+            "name": "Kudoa"
+        },
+        {
+            "name": "Cryptocotyle"
+        }
+    ]
+}

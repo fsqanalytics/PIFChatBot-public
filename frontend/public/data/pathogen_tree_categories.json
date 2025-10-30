@@ -1,0 +1,17 @@
+{
+    "name": "Pathogens",
+    "children": [
+        {
+            "name": "Bacteria"
+        },
+        {
+            "name": "Nematodes"
+        },
+        {
+            "name": "Protozoans"
+        },
+        {
+            "name": "Virus"
+        }
+    ]
+}
